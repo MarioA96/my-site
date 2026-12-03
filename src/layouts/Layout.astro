@@ -1,15 +1,51 @@
 ---
 
+// GitHub Pages project site (astro.config.mjs: site + base must stay in sync)
+const canonicalURL = new URL(Astro.url.pathname, 'https://marioa96.github.io/');
+
+const pageTitle = 'Mario Alberto Quiroz Soldán — Software Developer';
+const pageDescription =
+  'Portfolio de Mario Alberto Quiroz Soldán, Software Developer: proyectos, stack tecnológico ' +
+  '(JavaScript, TypeScript, React, Astro, .NET) y forma de contacto.';
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Mario Alberto Quiroz Soldán',
+  jobTitle: 'Software Developer',
+  url: canonicalURL.href,
+  sameAs: [
+    'https://github.com/MarioA96',
+    'https://www.linkedin.com/in/mario-quiroz-sold%C3%A1n-59aa9429a/',
+    'https://www.medium.com/@MarioAQuirozS',
+    'https://www.frontendmentor.io/profile/MarioA96',
+  ],
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/my-site/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Landing Page</title>
+
+		<title>{pageTitle}</title>
+		<meta name="description" content={pageDescription} />
+		<link rel="canonical" href={canonicalURL.href} />
+
+		<!-- Open Graph / social previews -->
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={pageDescription} />
+		<meta property="og:url" content={canonicalURL.href} />
+		<meta property="og:locale" content="es_ES" />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={pageTitle} />
+		<meta name="twitter:description" content={pageDescription} />
+
+		<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 	</head>
 	<body>
 		<slot />
@@ -19,6 +55,11 @@
 <style>
 	html {
 		scroll-behavior: smooth;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
 	}
 	html,
 	body {
