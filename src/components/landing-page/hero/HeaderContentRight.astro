@@ -18,7 +18,7 @@ const ContentRightStyles = cva({
                 md: '100%'
             },
             height: 'fit-content',
-            color: '#818181',
+            color: 'text-muted',
             fontWeight: '500',
             fontFamily: 'ubuntu_light',
             fontSize: {
@@ -48,19 +48,21 @@ const ContentRightStyles = cva({
     }
 
     .text-color-primary {
-        /* solid: 5.17:1 on #161515 (was #d314b3a4 ≈ 2.2:1 — WCAG 1.4.3 fail) */
-        @apply text-[#ec4899];
+        /* accent-warm: 5.17:1 on #161515 (dark) · 5.2:1 on #FFEFD2 (light) —
+           both WCAG AA (was #d314b3a4 ≈ 2.2:1 before the 2025 fix) */
+        color: var(--color-accent-warm);
     }
     .text-color-secondary {
-        /* solid: 7.17:1 on #161515 (was #2e9df3a4 ≈ 3.3:1) */
-        @apply text-[#60a5fa];
+        /* accent-cool: 7.17:1 on #161515 (dark) · 5.2:1 on #FFEFD2 (light) —
+           both WCAG AA (was #2e9df3a4 ≈ 3.3:1 before the 2025 fix) */
+        color: var(--color-accent-cool);
     }
     .shiny-text {
         background: linear-gradient(
             120deg,
-            rgba(255, 255, 255, 0) 40%,
-            rgba(255, 255, 255, 0.9) 50%,
-            rgba(255, 255, 255, 0) 60%
+            transparent 40%,
+            var(--shine-color) 50%,
+            transparent 60%
         );
         background-size: 200% 100%;
         -webkit-background-clip: text;
