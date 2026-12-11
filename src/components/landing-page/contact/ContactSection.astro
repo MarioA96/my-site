@@ -2,13 +2,6 @@
 import Form from "@/components/utils/Form";
 import { cx, cva } from "../../../../styled-system/css";
 
-const colorPalette = {
-    primaryHeadingFontColor: 'rgb(163,118,254)',
-    primaryFontColor: 'white',
-    primaryCardBgColor: 'rgb(31,31,31)',
-    primaryMuteFontColor: 'rgb(152,152,152)'
-}
-
 const ContactStyles = cva({
 
     base: {
@@ -42,7 +35,7 @@ const upperBoxStyles = cva({
         '& #upper_title': {
             fontFamily: 'ubuntu_regular',
             fontSize: '4xl',
-            color: colorPalette.primaryFontColor,
+            color: 'text-strong',
         },
         '& #info_content__box': {
             display: 'flex',
@@ -53,7 +46,7 @@ const upperBoxStyles = cva({
                 xsm: 'column',
                 md: 'column'
             },
-            color: colorPalette.primaryMuteFontColor,
+            color: 'text-subtle',
             fontFamily: 'ubuntu_light',
             
         },
@@ -91,7 +84,7 @@ const formBoxStyles = cva({
                 ¿Tienes alguna pregunta o proyecto en mente? Contactame.
             </span>
             <span id="info_content__location" class="flex tw-info_content__location">
-                Dirección:&nbsp;&nbsp;<span class="text-[#dfdfdf]">Estado de México, México</span>
+                Dirección:&nbsp;&nbsp;<span class="text-[var(--color-text-primary)]">Estado de México, México</span>
             </span>
         </div>
     </div>
@@ -108,14 +101,14 @@ const formBoxStyles = cva({
     @reference "../../../styles/global.css";
 
     span.tw-upper-title {
-        @apply text-[#a855f7]
+        color: var(--color-accent-link);
     }
     span.shiny-text {
         background: linear-gradient(
             120deg,
-            rgba(255, 255, 255, 0) 40%,
-            rgba(255, 255, 255, 0.9) 50%,
-            rgba(255, 255, 255, 0) 60%
+            transparent 40%,
+            var(--shine-color) 50%,
+            transparent 60%
         );
         background-size: 200% 100%;
         -webkit-background-clip: text;
