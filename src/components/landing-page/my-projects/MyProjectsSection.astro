@@ -3,13 +3,6 @@ import { cx, cva } from "../../../../styled-system/css";
 import Card from "../../utils/Card.astro";
 import { Icon } from "astro-icon/components";
 
-const colorPalette = {
-    primaryHeadingFontColor: 'rgb(163,118,254)',
-    primaryFontColor: 'white',
-    primaryCardBgColor: 'rgb(31,31,31)',
-    primaryMuteFontColor: 'rgb(152,152,152)'
-}
-
 const MyProjectsStyles = cva({
 
     base: {
@@ -30,13 +23,12 @@ const MyProjectsStyles = cva({
             height: '100px',
             order: '1',
             '& #upper-title': {
-                // color: colorPalette.primaryHeadingFontColor,
                 fontSize: 'xl',
                 fontFamily: 'ubuntu_light'
             },
             
             '& #secondary-title': {
-                color: colorPalette.primaryFontColor,
+                color: 'text-strong',
                 fontSize: '4xl',
                 fontFamily: 'ubuntu_regular'
             },
@@ -73,7 +65,7 @@ const footerStyles = cva({
         justifyContent: 'center',
         alignItems: 'center',
         _hover: {
-            backgroundColor: 'rgba(125,125,125, 0.3)',
+            backgroundColor: 'bg-footer-hover',
             cursor: 'pointer'
         },
         '& span#footer_content': {
@@ -154,14 +146,14 @@ const cardsInfo: CardInfo[] = [
 
 
     span.tw-upper-title {
-        @apply text-[#a855f7]
+        color: var(--color-accent-link);
     }
     span.shiny-text {
         background: linear-gradient(
             120deg,
-            rgba(255, 255, 255, 0) 40%,
-            rgba(255, 255, 255, 0.9) 50%,
-            rgba(255, 255, 255, 0) 60%
+            transparent 40%,
+            var(--shine-color) 50%,
+            transparent 60%
         );
         background-size: 200% 100%;
         -webkit-background-clip: text;
@@ -180,12 +172,12 @@ const cardsInfo: CardInfo[] = [
 
     #footer_container {
         @apply rounded-3xl border border-solid;
-        border-color: #303030;
-        color: rgb(130, 130, 130);
+        border-color: var(--color-border-strong);
+        color: var(--color-text-muted);
         margin-top: 10px;
     }
     #footer_container:hover {
-        color: white;
+        color: var(--color-text-strong);
     }
 
 </style>
