@@ -1,53 +1,43 @@
 ---
-import { Icon } from "astro-icon/components";
-import { cx, cva, css } from "../../../../styled-system/css";
-import { grid, gridItem } from "../../../../styled-system/patterns";
-
-const AdditionalInfoStyles = cva({
-
-    base: {
-        display: 'flex',
-        flexDirection: {
-            xsm: 'column',
-            md: 'row'
-        },
-        width: {
-            xsm: '70%',
-            md: 'fit-content'
-        },
-        // backgroundColor: 'red.500',
-        height: 'fit-content',
-        '& .additionalInfo__content': {
-            display: 'flex',
-            flexDirection: 'row',
-            color: 'text-subtle',
-            fontFamily: 'ubuntu_light',
-            fontSize: '14px',
-        }
-    }
-
-});
+import SvgIcon from "../../utils/SvgIcon.astro";
 ---
 
-<div id="additionalInfo__container" class={cx( AdditionalInfoStyles(), "tw-additionalInfo__container" )}>
+<div id="additionalInfo__container" class="tw-additionalInfo__container">
     <span class="additionalInfo__content">
-        Built with&nbsp;&nbsp;&nbsp;<Icon name="logos/skills/astro_gray" class="h-[22px] w-[22px]"/>&nbsp;&nbsp;&nbsp;Astro
+        Built with&nbsp;&nbsp;&nbsp;<SvgIcon name="logos/skills/astro_gray" class="h-[22px] w-[22px]"/>&nbsp;&nbsp;&nbsp;Astro
     </span>
     <span class="additionalInfo__content">
-        Styled with&nbsp;&nbsp;&nbsp;<Icon name="logos/skills/pandacss_gray" class="h-[22px] w-[22px]"/>&nbsp;&nbsp;&nbsp;PandaCss
+        Styled with&nbsp;&nbsp;&nbsp;<SvgIcon name="logos/skills/pandacss_gray" class="h-[22px] w-[22px]"/>&nbsp;&nbsp;&nbsp;PandaCss
     </span>
     <span id="content_styled_additional" class="additionalInfo__content">
-        And&nbsp;&nbsp;&nbsp;<Icon name="logos/skills/tailwindcss_gray" class="h-[22px] w-[22px]"/>&nbsp;&nbsp;&nbsp;TailwindCss
+        And&nbsp;&nbsp;&nbsp;<SvgIcon name="logos/skills/tailwindcss_gray" class="h-[22px] w-[22px]"/>&nbsp;&nbsp;&nbsp;TailwindCss
     </span>
     <span class="additionalInfo__content">
-        Deployed on &nbsp;&nbsp;&nbsp;<Icon name="logos/skills/github_gray" class="h-[18px] w-[18px]"/>&nbsp;&nbsp;&nbsp;GitPages
+        Deployed on &nbsp;&nbsp;&nbsp;<SvgIcon name="logos/skills/github_gray" class="h-[18px] w-[18px]"/>&nbsp;&nbsp;&nbsp;GitPages
     </span>
 </div>
 
 <style>
-
-    .additionalInfo__content {
-        margin-top: 10px;
+    .tw-additionalInfo__container {
+        display: flex;
+        flex-direction: column;
+        width: 70%;
+        height: fit-content;
     }
 
+    @media (min-width: 768px) {
+        .tw-additionalInfo__container {
+            flex-direction: row;
+            width: fit-content;
+        }
+    }
+
+    .additionalInfo__content {
+        display: flex;
+        flex-direction: row;
+        color: var(--color-text-subtle);
+        font-family: var(--font-ubuntu-light), sans-serif;
+        font-size: 14px;
+        margin-top: 10px;
+    }
 </style>
