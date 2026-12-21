@@ -1,93 +1,53 @@
 ---
-import { cx, cva } from "../../../../styled-system/css"
-import { gridItem } from "../../../../styled-system/patterns"
-
-
 const textFrontend: string = "frontend";
 const textBackend: string = "backend";
-
-const ContentRightStyles = cva({
-    base: {
-        display: 'flex',
-        height: '100%', 
-        alignItems: 'center',
-        justifyItems: 'center',
-        '& p#content_right__text': {
-            width: {
-                xsm: '100%',
-                md: '100%'
-            },
-            height: 'fit-content',
-            color: 'text-muted',
-            fontWeight: '500',
-            fontFamily: 'ubuntu_light',
-            fontSize: {
-                xsm: '16px',
-                sm: '20px',
-                md: '24px'
-            },
-            paddingLeft: '20px',
-        }
-    }
-});
-
 ---
 
-<div id="content_right__box" class={cx( gridItem({ colSpan: 8 }), ContentRightStyles() )}>
+<div id="content_right__box" class="content-right-box">
     <p id="content_right__text" class="tw-content-text">
-        Dando vida a las ideas usando la mejor tecnologia para el <span class="text-color-primary shiny-text">{textFrontend}</span> 
+        Dando vida a las ideas usando la mejor tecnologia para el <span class="text-color-primary shiny-text">{textFrontend}</span>
         y <span class="text-color-secondary shiny-text">{textBackend}</span>, cumpliendo metas, un paso a la vez
     </p>
 </div>
 
 <style>
-    @reference "../../../styles/global.css";
+    .content-right-box {
+        display: flex;
+        height: 100%;
+        align-items: center;
+    }
 
     .tw-content-text {
-        @apply pl-7 pr-2 mt-7 md:mt-0 pb-2;
+        width: 100%;
+        height: fit-content;
+        color: var(--color-text-muted);
+        font-weight: 500;
+        font-family: var(--font-ubuntu-light), sans-serif;
+        font-size: 16px;
+        padding: 0 0.5rem 0.5rem 1.75rem;
+        margin-top: 1.75rem;
+    }
+
+    @media (min-width: 640px) {
+        .tw-content-text {
+            font-size: 20px;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .tw-content-text {
+            font-size: 24px;
+            margin-top: 0;
+        }
     }
 
     .text-color-primary {
-        /* accent-warm: 5.17:1 on #161515 (dark) · 5.2:1 on #FFEFD2 (light) —
-           both WCAG AA (was #d314b3a4 ≈ 2.2:1 before the 2025 fix) */
+        /* accent-warm: 5.17:1 on #161515 (dark) · 5.2:1 on #FFEFD2 (light) — WCAG AA */
         color: var(--color-accent-warm);
     }
+
     .text-color-secondary {
-        /* accent-cool: 7.17:1 on #161515 (dark) · 5.2:1 on #FFEFD2 (light) —
-           both WCAG AA (was #2e9df3a4 ≈ 3.3:1 before the 2025 fix) */
+        /* accent-cool: 7.17:1 on #161515 (dark) · 5.2:1 on #FFEFD2 (light) — WCAG AA */
         color: var(--color-accent-cool);
     }
-    .shiny-text {
-        background: linear-gradient(
-            120deg,
-            transparent 40%,
-            var(--shine-color) 50%,
-            transparent 60%
-        );
-        background-size: 200% 100%;
-        -webkit-background-clip: text;
-        background-clip: text;
-        display: inline-block;
-        animation: shine 5s linear infinite;
-    }
-
-    @keyframes shine {
-        0% {
-            background-position: 100%;
-        }
-        100% {
-            background-position: -100%;
-        }
-    }
-
-    .shiny-text.disabled {
-        animation: none;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .shiny-text {
-            animation: none;
-        }
-    }
-
 </style>
