@@ -1,9 +1,5 @@
 ---
-import { grid, gridItem } from "../../../../styled-system/patterns";
-import { css, cx, cva } from "../../../../styled-system/css";
-
-import { Icon } from "astro-icon/components";
-
+import SvgIcon from "../../utils/SvgIcon.astro";
 
 const presentationName: string = "Que tal, soy Mario Alberto";
 const presentationCharge: string = "Software Developer";
@@ -34,65 +30,10 @@ const socials = [
         url: 'mailto:marioaquirozs@outlook.com?Subject=Communication%20via%20website',
         file: 'logos/email',
     },
-]
-
-const ContentLeftStyles = cva({
-    base: {
-        display: 'flex', 
-        flexDirection: 'column', 
-        // backgroundColor: '#161515', 
-        height: '100%', 
-        width: '100%',
-        "& #content_left__name": {
-            width: '100%', 
-            height: '25%', 
-            fontSize: {
-                xsm: '16px',
-                md: '20px'
-            },
-            color: 'text-muted',
-        },
-        "& #content_left__title": {
-            width: '100%',
-            height: '60%',
-            color: 'text-primary',
-            fontSize: {
-                xsm: '48px',
-                md: '72px'
-            },
-            fontFamily: 'ubuntu_medium',
-        }
-    }
-});
-
-const ULSocialsStyles = cva({
-	base: {
-		height: 'fit-content', 
-		alignItems: 'center',
-		'& li': {
-			height: '100%', 
-			width: '100%',
-            '& .icon_logo': {
-				height: '25px', 
-				width: '25px', 
-				color: 'text-subtle'
-			},
-			// Hover moved from inline JS (icon.style.color) to CSS: tokens
-			// follow the active theme with zero script and zero re-render.
-			'&:hover .icon_logo, &:focus-within .icon_logo': {
-				color: 'text-strong'
-			}
-		}
-	}
-});
-
-//* Elementos de pandaCss no se renderizan desde un Astro.props en primera instancia, pero ante alteraciones, este si cambia su verdadero valor
-// no al menos de que se renderice on una isla y client:load
-// const { gridItemColSpan } = Astro.props;
+];
 ---
 
-<div id="content_left" class:list={[ gridItem({ colSpan: 4 }), ContentLeftStyles() ]}>
-    
+<div id="content_left" class="content-left">
     <h1 id="content_left__name" class="tw-content-name">
         { presentationName }
     </h1>
@@ -101,40 +42,102 @@ const ULSocialsStyles = cva({
         { presentationCharge }
     </div>
 
-    <ul id="content_left__socials" class={cx( "tw-content-socials", ULSocialsStyles() )}>
+    <ul id="content_left__socials" class="tw-content-socials">
         {
-            socials.map( (social, i) => (
-                <li id={`${social.name}`} class:list={[ "tw-socials-li", "hover:cursor-pointer", `${i}_li` ]}>
-                    <a href={`${social.url}`} target="_blank" rel="noopener" aria-label={social.name} class="flex h-full w-full justify-center">
-                        <Icon id={`social_icon_${social.name}`} name={social.file} aria-hidden="true" class="icon_logo"/> 
+            socials.map((social, i) => (
+                <li id={social.name} class:list={["tw-socials-li", "hover:cursor-pointer", `${i}_li`]}>
+                    <a href={social.url} target="_blank" rel="noopener" aria-label={social.name} class="flex h-full w-full justify-center">
+                        <SvgIcon id={`social_icon_${social.name}`} name={social.file} class="icon_logo"/>
                     </a>
                 </li>
             ))
         }
     </ul>
-
 </div>
 
 <style>
-
-    @reference "../../../styles/global.css";
-    
-    #content_left {
-        @apply md:mb-5;
+    .content-left {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        width: 100%;
     }
 
-    .tw-content-name {
-        @apply pl-7 pt-7
-    }
-    .tw-content-title {
-        @apply leading-none pl-7 pt-2 mt-4 md:mt-0
-    }
-    ul.tw-content-socials {
-        @apply flex space-x-5 pl-7 pr-5 mt-5 md:mt-8;
-        & > li.tw-socials-li {
-            @apply flex align-middle justify-center p-2 border-solid border-1 rounded-md;
-            border-color: var(--color-border-strong);
+    @media (min-width: 768px) {
+        .content-left {
+            margin-bottom: 1.25rem;
         }
     }
 
+    .tw-content-name {
+        width: 100%;
+        height: 25%;
+        font-size: 16px;
+        color: var(--color-text-muted);
+        padding-left: 1.75rem;
+        padding-top: 1.75rem;
+    }
+
+    @media (min-width: 768px) {
+        .tw-content-name {
+            font-size: 20px;
+        }
+    }
+
+    .tw-content-title {
+        width: 100%;
+        height: 60%;
+        color: var(--color-text-primary);
+        font-size: 48px;
+        font-family: var(--font-ubuntu-medium), sans-serif;
+        line-height: 1;
+        padding-left: 1.75rem;
+        padding-top: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    @media (min-width: 768px) {
+        .tw-content-title {
+            font-size: 72px;
+            margin-top: 0;
+        }
+    }
+
+    .tw-content-socials {
+        display: flex;
+        gap: 1.25rem;
+        height: fit-content;
+        align-items: center;
+        padding-left: 1.75rem;
+        padding-right: 1.25rem;
+        margin-top: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+        .tw-content-socials {
+            margin-top: 2rem;
+        }
+    }
+
+    .tw-socials-li {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid var(--color-border-strong);
+        border-radius: 0.375rem;
+    }
+
+    .tw-socials-li :global(.icon_logo) {
+        height: 25px;
+        width: 25px;
+        color: var(--color-text-subtle);
+    }
+
+    .tw-socials-li:hover :global(.icon_logo),
+    .tw-socials-li:focus-within :global(.icon_logo) {
+        color: var(--color-text-strong);
+    }
 </style>
