@@ -1,80 +1,6 @@
 ---
-import { cx, cva } from "../../../../styled-system/css";
 import Card from "../../utils/Card.astro";
-import { Icon } from "astro-icon/components";
-
-const MyProjectsStyles = cva({
-
-    base: {
-        display: 'flex',
-        flexDirection: 'column',
-        width: {
-            xsm: '90%',
-            md: '70%'
-        }, 
-        height: {
-            xsm: 'fit-content'
-        }, 
-        // backgroundColor: 'red.200',
-        '& #upper_content_box': {
-            display: 'flex',
-            flexDirection: 'column',
-            width: '100%',
-            height: '100px',
-            order: '1',
-            '& #upper-title': {
-                fontSize: 'xl',
-                fontFamily: 'ubuntu_light'
-            },
-            
-            '& #secondary-title': {
-                color: 'text-strong',
-                fontSize: '4xl',
-                fontFamily: 'ubuntu_regular'
-            },
-
-        }
-    }
-
-})
-
-const projectsCarouselStyles = cva({
-    base: {
-        display: 'flex',
-        flexDirection: {
-            xsm: 'column',
-            md: 'row'
-        },
-        order: '2',
-        width: {
-            xsm: '100%'
-        },
-        height: {
-            xsm: 'fit-content',
-            md: 'fit-content'
-        },
-    }
-});
-
-const footerStyles = cva({
-    base: {
-        display: 'flex',
-        order: '3',
-        width: '100%',
-        height: '50px',
-        justifyContent: 'center',
-        alignItems: 'center',
-        _hover: {
-            backgroundColor: 'bg-footer-hover',
-            cursor: 'pointer'
-        },
-        '& span#footer_content': {
-            display: 'flex',
-            fontFamily: 'ubuntu_medium',
-            fontSize: '16px',
-        }
-    }
-})
+import SvgIcon from "../../utils/SvgIcon.astro";
 
 interface CardInfo {
     projectTitle: string;
@@ -82,6 +8,8 @@ interface CardInfo {
     lastUpdate: string;
     url: string;
     imageUrl: string;
+    width: number;
+    height: number;
 }
 
 const cardsInfo: CardInfo[] = [
@@ -91,6 +19,8 @@ const cardsInfo: CardInfo[] = [
         lastUpdate: 'Submitted 6 months ago',
         url: 'https://www.frontendmentor.io/solutions/multi-step-form-using-astro-ts-svelte-pandacss-zod-nanostores-lL2g_GewLZ',
         imageUrl: '/my-site/assets/images/proy_1.webp',
+        width: 900,
+        height: 506,
     },
     {
         projectTitle: 'Interactive Card Details page using Astro, Svelte, Panda-css',
@@ -98,6 +28,8 @@ const cardsInfo: CardInfo[] = [
         lastUpdate: 'Submitted 7 months ago',
         url: 'https://www.frontendmentor.io/solutions/interactive-card-details-page-using-astro-svelte-panda-css-mjaMxo0z7J',
         imageUrl: '/my-site/assets/images/proy_2.webp',
+        width: 900,
+        height: 563,
     },
     {
         projectTitle: 'Interactive Comment Section Astro, React, TanstackQuery, PandaCss/Shadcn',
@@ -105,18 +37,18 @@ const cardsInfo: CardInfo[] = [
         lastUpdate: 'Submitted 8 months ago',
         url: 'https://www.frontendmentor.io/solutions/interactive-comment-section-astroreacttanstackquerypandacssshadcn-Tjp-IUDuXD',
         imageUrl: '/my-site/assets/images/proy_3.webp',
+        width: 900,
+        height: 707,
     }
-]
-
+];
 ---
 
-<div id="my-projects__container" class={cx( MyProjectsStyles(), 'tw-projects-container' )}>
-
+<div id="my-projects__container" class="tw-projects-container">
     <div id="upper_content_box" class="tw-upper-content-box">
-        <span id="upper-title" class:list={["tw-upper-title shiny-text"]}>Mi trabajo</span>
+        <span id="upper-title" class="tw-upper-title shiny-text">Mi trabajo</span>
         <h2 id="secondary-title">Proyectos</h2>
     </div>
-    <div id="projects_carousel_box" class:list={[ projectsCarouselStyles({}), 'tw-projects-carousel' ]}>
+    <div id="projects_carousel_box" class="tw-projects-carousel">
         {
             cardsInfo.map(cardInfo => (
                 <Card cardInfo={cardInfo}/>
@@ -124,60 +56,87 @@ const cardsInfo: CardInfo[] = [
         }
     </div>
 
-    <a href="https://github.com/MarioA96" target="_blank" rel="noopener" id="footer_container" class={cx( footerStyles({}) )}>
+    <a href="https://github.com/MarioA96" target="_blank" rel="noopener" id="footer_container" class="projects-footer-link">
         <span id="footer_content">
-            Más proyectos en &nbsp;&nbsp;<Icon id="footer_content__icon" name="logos/github" class="h-[25px] w-[25px]"/>
+            Más proyectos en &nbsp;&nbsp;<SvgIcon id="footer_content__icon" name="logos/github" class="h-[25px] w-[25px]"/>
         </span>
     </a>
-
 </div>
 
 <style>
-
-    @reference "../../../styles/global.css";
-
     .tw-projects-container {
-        @apply space-y-2;
+        display: flex;
+        flex-direction: column;
+        width: 90%;
+        height: fit-content;
+        gap: 0.5rem;
+    }
+
+    @media (min-width: 768px) {
+        .tw-projects-container {
+            width: 70%;
+        }
     }
 
     .tw-upper-content-box {
-        @apply mb-[20px];
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100px;
+        order: 1;
+        margin-bottom: 20px;
     }
 
-
-    span.tw-upper-title {
+    #upper-title {
+        font-size: 1.25rem;
+        line-height: 1.75rem;
+        font-family: var(--font-ubuntu-light), sans-serif;
         color: var(--color-accent-link);
     }
-    span.shiny-text {
-        background: linear-gradient(
-            120deg,
-            transparent 40%,
-            var(--shine-color) 50%,
-            transparent 60%
-        );
-        background-size: 200% 100%;
-        -webkit-background-clip: text;
-        background-clip: text;
-        display: inline-block;
-        animation: shine 5s linear infinite;
+
+    #secondary-title {
+        color: var(--color-text-strong);
+        font-size: 2.25rem;
+        line-height: 2.5rem;
+        font-family: var(--font-ubuntu-regular), sans-serif;
     }
-    @keyframes shine {
-        0% {
-            background-position: 100%;
-        }
-        100% {
-            background-position: -100%;
+
+    .tw-projects-carousel {
+        display: flex;
+        flex-direction: column;
+        order: 2;
+        width: 100%;
+        height: fit-content;
+    }
+
+    @media (min-width: 768px) {
+        .tw-projects-carousel {
+            flex-direction: row;
         }
     }
 
-    #footer_container {
-        @apply rounded-3xl border border-solid;
-        border-color: var(--color-border-strong);
+    .projects-footer-link {
+        display: flex;
+        order: 3;
+        width: 100%;
+        height: 50px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 1.5rem;
+        border: 1px solid var(--color-border-strong);
         color: var(--color-text-muted);
         margin-top: 10px;
     }
-    #footer_container:hover {
+
+    .projects-footer-link:hover {
+        background-color: var(--color-bg-footer-hover);
         color: var(--color-text-strong);
+        cursor: pointer;
     }
 
+    #footer_content {
+        display: flex;
+        font-family: var(--font-ubuntu-medium), sans-serif;
+        font-size: 16px;
+    }
 </style>
