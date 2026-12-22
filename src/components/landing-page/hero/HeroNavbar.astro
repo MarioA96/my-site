@@ -1,87 +1,14 @@
 ---
-import { Icon } from "astro-icon/components";
-import { cva, cx } from "../../../../styled-system/css";
-
-const HeroNavStyles = cva({
-    base: {
-        display: 'flex',
-        width: {
-            xsm: '100%',
-            md: '100%'
-        },
-        height: {
-            xsm: '55px',
-            md: '56px'
-        },
-        marginTop: {
-            xsm: '0px',
-            md: '24px'
-        },
-        backgroundColor: 'bg-navbar',
-        borderRadius: '16px',
-        boxShadow: 'navbar',
-        backdropFilter: 'blur(5.9px)',
-        border: '1px solid var(--color-border-navbar)',
-        '& ul[id^=ul__nav-list]': {
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            alignSelf: 'center',
-            width: '100%',
-            height: 'fit-content',
-            flexDirection: 'row',
-            borderRadius: {
-                xsm: '0px',
-                md: '30px'
-            }, 
-            border: '1px solid var(--color-border-navbar-inner)',
-            gap: '60px',
-            "& li[id^='li__list_']": {
-                display: 'flex',
-                cursor: 'pointer',
-                '& .text-list': {
-                    display: {
-                        xsm: 'none',
-                        md: 'flex'
-                    },
-                    color: {
-                        base: 'text-muted',
-                        _hover: 'text-strong'
-                    },
-                    fontFamily: 'ubuntu_medium',
-                    fontSize: '14px'
-                },
-                '& .box__icon-list': {
-                    display: {
-                        xsm: 'flex',
-                        md: 'none'
-                    },
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontWeight: '500',
-                    fontFamily: 'ubuntu_medium',
-                    color: {
-                        // text-muted = #8d8d8d in dark (5.49:1 on #161515) and
-                        // #6b6560 in light (5.1:1 on cream) — both WCAG AA at
-                        // 16px; gray.500 (#6b7280) only reached 3.76:1.
-                        base: 'text-muted',
-                        _hover: 'text-strong'
-                    },
-                },
-            },
-        }
-    }
-});
+import SvgIcon from "../../utils/SvgIcon.astro";
 ---
 
-<nav id="hero__nav" class={cx( HeroNavStyles({}) )}>
-    <ul id="ul__nav-list" class:list={["ul-tw-styles"]}>
+<nav id="hero__nav" class="hero-nav">
+    <ul id="ul__nav-list" class="ul-tw-styles">
         <li id="li__list_Home">
             <a href="#hero">
                 <span class="text-list">HOME</span>
-                <div class:list={["box__icon-list"]}>
-                    <Icon class="icon-list" name="logos/navbar/home" class="h-7 w-7" />
+                <div class="box__icon-list">
+                    <SvgIcon class="icon-list h-7 w-7" name="logos/navbar/home" />
                     <span>Home</span>
                 </div>
             </a>
@@ -90,7 +17,7 @@ const HeroNavStyles = cva({
             <a href="#my-projects">
                 <span class="text-list">PROYECTOS</span>
                 <div class="box__icon-list">
-                    <Icon class="icon-list" name="logos/navbar/folder" class="h-7 w-7" />
+                    <SvgIcon class="icon-list h-7 w-7" name="logos/navbar/folder" />
                     <span>Proyectos</span>
                 </div>
             </a>
@@ -99,18 +26,92 @@ const HeroNavStyles = cva({
             <a href="#my-contact">
                 <span class="text-list">CONTACTO</span>
                 <div class="box__icon-list">
-                    <Icon class="icon-list" name="logos/navbar/cursor" class="h-7 w-7" />
+                    <SvgIcon class="icon-list h-7 w-7" name="logos/navbar/cursor" />
                     <span>Contacto</span>
                 </div>
             </a>
         </li>
-    </ul> 
+    </ul>
 </nav>
 
 <style>
-    @reference "../../../styles/global.css";
-    
+    .hero-nav {
+        display: flex;
+        width: 100%;
+        height: 55px;
+        margin-top: 0;
+        background-color: var(--color-bg-navbar);
+        border-radius: 16px;
+        box-shadow: var(--shadow-navbar);
+        backdrop-filter: blur(5.9px);
+        border: 1px solid var(--color-border-navbar);
+    }
+
+    @media (min-width: 768px) {
+        .hero-nav {
+            height: 56px;
+            margin-top: 24px;
+        }
+    }
+
     .ul-tw-styles {
-        @apply -mt-1
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        align-self: center;
+        width: 100%;
+        height: fit-content;
+        flex-direction: row;
+        border-radius: 0;
+        border: 1px solid var(--color-border-navbar-inner);
+        gap: 60px;
+        margin-top: -0.25rem;
+    }
+
+    @media (min-width: 768px) {
+        .ul-tw-styles {
+            border-radius: 30px;
+        }
+    }
+
+    .hero-nav li[id^='li__list_'] {
+        display: flex;
+        cursor: pointer;
+    }
+
+    .hero-nav .text-list {
+        display: none;
+        color: var(--color-text-muted);
+        font-family: var(--font-ubuntu-medium), sans-serif;
+        font-size: 14px;
+    }
+
+    @media (min-width: 768px) {
+        .hero-nav .text-list {
+            display: flex;
+        }
+    }
+
+    .hero-nav .box__icon-list {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-weight: 500;
+        font-family: var(--font-ubuntu-medium), sans-serif;
+        /* text-muted = #8d8d8d in dark (5.49:1 on #161515) and
+           #6b6560 in light (5.1:1 on cream) — both WCAG AA at 16px */
+        color: var(--color-text-muted);
+    }
+
+    @media (min-width: 768px) {
+        .hero-nav .box__icon-list {
+            display: none;
+        }
+    }
+
+    .hero-nav li[id^='li__list_']:hover .text-list,
+    .hero-nav li[id^='li__list_']:hover .box__icon-list {
+        color: var(--color-text-strong);
     }
 </style>
