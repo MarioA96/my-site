@@ -1,7 +1,5 @@
 ---
-import { Icon } from "astro-icon/components"
-import { cx, css, cva } from "../../../../styled-system/css"
-
+import SvgIcon from "../../utils/SvgIcon.astro";
 
 const skills = [
     { id: 1, content: 'Javascript', imgUrl: 'logos/skills/javascript' },
@@ -25,54 +23,74 @@ const skills = [
     { id: 19, content: 'Docker', imgUrl: 'logos/skills/docker' },
     { id: 20, content: 'Software Architecture', imgUrl: 'logos/skills/architecture' },
     { id: 21, content: 'Clean Code', imgUrl: 'logos/skills/clean' },
-]
-
-const MarqueeContentLabel = cva({
-
-    base: {
-        fontFamily: 'ubuntu_medium',
-        fontSize: '18px',
-        color: 'text-secondary'
-    }
-
-})
+];
 ---
 
 <div id="marquee" class="flex flex-row whitespace-nowrap w-[90vw] md:w-[50vw] h-fit overflow-hidden rounded-2xl items-center">
-    
-    <div id="shadow-track__2" class={cx( "absolute z-10 flex w-[90vw] md:w-[50vw] h-8 md:h-14 bg-transparent rounded-2xl", css({ boxShadow : 'inset 60px 0px 60px -15px var(--color-trail-fade)' }) )} />
-    <div id="shadow-track__1" class={cx( "absolute z-10 flex w-[90vw] md:w-[50vw] h-8 md:h-14 bg-transparent rounded-2xl", css({ boxShadow : 'inset -60px 0px 60px -15px var(--color-trail-fade)' }) )} />
+    <div id="shadow-track__2" class="shadow-track-left absolute z-10 flex w-[90vw] md:w-[50vw] h-8 md:h-14 bg-transparent rounded-2xl"></div>
+    <div id="shadow-track__1" class="shadow-track-right absolute z-10 flex w-[90vw] md:w-[50vw] h-8 md:h-14 bg-transparent rounded-2xl"></div>
 
     <!-- Dos copias del track: la animación recorre -50% (una copia exacta),
          así cuando la primera sale del contenedor la segunda ocupa su lugar
          y el loop es continuo, sin hueco. La copia repetida va aria-hidden
          para que lectores de pantalla no la anuncien dos veces. -->
-    <div id="track" tabindex="0" aria-label="Stack tecnológico (enfoca para pausar)" class:list={["flex flex-row animate-content w-fit whitespace-nowrap",css({ _hover: {cursor: 'pointer', animationPlayState: 'paused'}, _focus: {cursor: 'pointer', animationPlayState: 'paused'}, _focusVisible: {cursor: 'pointer', animationPlayState: 'paused'} })]}>
+    <div id="track" tabindex="0" aria-label="Stack tecnológico (enfoca para pausar)" class="flex flex-row animate-content w-fit whitespace-nowrap">
         {[...skills, ...skills].map((skill, index) => (
-            <div class:list={["tw-content"]} aria-hidden={index >= skills.length ? "true" : undefined}>
-                <Icon name={ skill.imgUrl } class:list={["tw-icon"]}/>
-                <p class={ cx( MarqueeContentLabel(), css({ display: 'flex', alignContent: 'center' }) ) }>
-                    {skill.content }
+            <div class="tw-content" aria-hidden={index >= skills.length ? "true" : undefined}>
+                <SvgIcon name={skill.imgUrl} class="tw-icon"/>
+                <p class="marquee-label">
+                    {skill.content}
                 </p>
             </div>
         ))}
     </div>
-
 </div>
 
 <style>
-    @reference "../../../styles/global.css";
-
     #marquee {
-        @apply mt-8 md:mt-0
+        margin-top: 2rem;
+        contain: layout style paint;
+    }
+
+    @media (min-width: 768px) {
+        #marquee {
+            margin-top: 0;
+        }
+    }
+
+    .shadow-track-left {
+        box-shadow: inset 60px 0px 60px -15px var(--color-trail-fade);
+        pointer-events: none;
+    }
+
+    .shadow-track-right {
+        box-shadow: inset -60px 0px 60px -15px var(--color-trail-fade);
+        pointer-events: none;
     }
 
     .tw-content {
-        @apply flex items-center align-middle w-fit h-fit flex-shrink-0 mx-4;
+        display: flex;
+        align-items: center;
+        width: fit-content;
+        height: fit-content;
+        flex-shrink: 0;
+        margin: 0 1rem;
     }
 
-    .tw-icon {
-        @apply align-middle items-center flex h-[30px] w-[30px] mr-2;
+    .tw-content :global(.tw-icon) {
+        display: flex;
+        align-items: center;
+        height: 30px;
+        width: 30px;
+        margin-right: 0.5rem;
+    }
+
+    .marquee-label {
+        display: flex;
+        align-content: center;
+        font-family: var(--font-ubuntu-medium), sans-serif;
+        font-size: 18px;
+        color: var(--color-text-secondary);
     }
 
     /* -50% = una copia exacta del track (hay 2): al completar el ciclo la
@@ -85,16 +103,17 @@ const MarqueeContentLabel = cva({
             transform: translateX(-50%);
         }
     }
-    
+
     .animate-content {
         animation: marquee 25s linear infinite;
+        will-change: transform;
     }
 
+    #track:hover,
+    #track:focus,
+    #track:focus-visible,
     #track > .tw-content:hover {
-        -webkit-animation-play-state:paused;
-        -moz-animation-play-state:paused;
-        -o-animation-play-state:paused;
-        animation-play-state:paused;
+        animation-play-state: paused;
         cursor: pointer;
     }
 
@@ -104,5 +123,4 @@ const MarqueeContentLabel = cva({
             animation: none;
         }
     }
-    
 </style>
