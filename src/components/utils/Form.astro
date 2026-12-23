@@ -1,0 +1,211 @@
+---
+// Static Astro contact form — zero framework runtime (replaces React + Zod + emailjs-com)
+---
+
+<form id="form_content__box" class="tw-form_content__box">
+    <label for="input_name" class="sr-only">Nombre</label>
+    <input
+        type="text"
+        name="name"
+        id="input_name"
+        class="tw-form_input"
+        placeholder="Nombre"
+        autocomplete="name"
+    />
+    <p id="label_error_name" role="alert" class="label_error"></p>
+
+    <label for="input_email" class="sr-only">Email</label>
+    <input
+        type="email"
+        name="email"
+        id="input_email"
+        class="tw-form_input"
+        placeholder="Email"
+        autocomplete="email"
+    />
+    <p id="label_error_email" role="alert" class="label_error"></p>
+
+    <label for="textarea_message" class="sr-only">Mensaje</label>
+    <textarea
+        name="textarea"
+        id="textarea_message"
+        rows="7"
+        cols="50"
+        placeholder="Mensaje"
+    ></textarea>
+    <p id="label_error_message" role="alert" class="label_error"></p>
+
+    <button type="submit" id="submit_button">Enviar</button>
+
+    <!-- Inline status region — replaces the old blocking alert() -->
+    <p id="form_status" role="status" class="form_status" data-status="idle"></p>
+</form>
+
+<script>
+    import { formSchema, onSubmit } from '@/handlers/form.handler';
+
+    const form = document.getElementById('form_content__box') as HTMLFormElement | null;
+    const nameInput = document.getElementById('input_name') as HTMLInputElement | null;
+    const emailInput = document.getElementById('input_email') as HTMLInputElement | null;
+    const messageInput = document.getElementById('textarea_message') as HTMLTextAreaElement | null;
+    const nameErrEl = document.getElementById('label_error_name');
+    const emailErrEl = document.getElementById('label_error_email');
+    const messageErrEl = document.getElementById('label_error_message');
+    const submitBtn = document.getElementById('submit_button') as HTMLButtonElement | null;
+    const statusEl = document.getElementById('form_status');
+
+    function setFieldError(
+        input: HTMLInputElement | HTMLTextAreaElement | null,
+        errorEl: Element | null,
+        errorId: string,
+        msg?: string
+    ) {
+        if (errorEl) errorEl.textContent = msg ?? '';
+        if (!input) return;
+        if (msg) {
+            input.setAttribute('aria-invalid', 'true');
+            input.setAttribute('aria-describedby', errorId);
+        } else {
+            input.removeAttribute('aria-invalid');
+            input.removeAttribute('aria-describedby');
+        }
+    }
+
+    function setStatus(status: 'idle' | 'sending' | 'success' | 'error') {
+        if (!statusEl) return;
+        statusEl.setAttribute('data-status', status);
+        if (status === 'success') {
+            statusEl.textContent = '¡Correo enviado exitosamente!';
+        } else if (status === 'error') {
+            statusEl.textContent = 'Hubo un error al enviar el correo. Inténtalo de nuevo.';
+        } else {
+            statusEl.textContent = '';
+        }
+    }
+
+    form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const parsed = formSchema.safeParse({
+            name: (data.get('name') as string) ?? '',
+            email: (data.get('email') as string) ?? '',
+            message: (data.get('textarea') as string) ?? '',
+        });
+
+        if (!parsed.success) {
+            const errors = parsed.error.flatten().fieldErrors;
+            setFieldError(nameInput, nameErrEl, 'label_error_name', errors.name?.[0]);
+            setFieldError(emailInput, emailErrEl, 'label_error_email', errors.email?.[0]);
+            setFieldError(messageInput, messageErrEl, 'label_error_message', errors.message?.[0]);
+            setStatus('idle');
+            return;
+        }
+
+        setFieldError(nameInput, nameErrEl, 'label_error_name');
+        setFieldError(emailInput, emailErrEl, 'label_error_email');
+        setFieldError(messageInput, messageErrEl, 'label_error_message');
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Enviando…';
+        }
+        setStatus('sending');
+
+        const sent = await onSubmit(parsed.data);
+
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Enviar';
+        }
+        setStatus(sent ? 'success' : 'error');
+    });
+</script>
+
+<style>
+    .tw-form_content__box {
+        display: flex;
+        order: 2;
+        flex-direction: column;
+        width: 100%;
+        height: fit-content;
+        margin-top: 20px;
+    }
+
+    .tw-form_input,
+    .tw-form_content__box textarea {
+        background-color: var(--color-bg-surface);
+        padding: 10px;
+        color: var(--color-text-primary);
+        border: 1px solid var(--color-border-input);
+        margin-top: 20px;
+        font-size: 16px;
+        font-family: var(--font-ubuntu-regular), sans-serif;
+    }
+
+    .tw-form_input {
+        border-radius: 0.125rem;
+    }
+
+    .tw-form_input:focus,
+    .tw-form_content__box textarea:focus {
+        outline: 2px solid var(--color-focus);
+    }
+
+    .label_error {
+        color: var(--color-error);
+        margin-top: 0.5rem;
+        font-size: 14px;
+        min-height: 1.2em;
+    }
+
+    #submit_button {
+        display: flex;
+        width: 100%;
+        height: 45px;
+        margin-top: 20px;
+        border-radius: 0.125rem;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-ubuntu-regular), sans-serif;
+        background-color: var(--color-bg-page);
+        color: var(--color-text-muted);
+    }
+
+    #submit_button:hover:not(:disabled) {
+        background-color: var(--color-bg-surface-2);
+        color: var(--color-text-primary);
+    }
+
+    #submit_button:disabled {
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+
+    .form_status {
+        margin-top: 12px;
+        font-size: 14px;
+        min-height: 1.2em;
+    }
+    .form_status[data-status="success"] {
+        color: var(--color-success);
+    }
+    .form_status[data-status="error"] {
+        color: var(--color-error);
+    }
+    .form_status[data-status="sending"] {
+        color: var(--color-text-muted);
+    }
+
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+    }
+</style>
