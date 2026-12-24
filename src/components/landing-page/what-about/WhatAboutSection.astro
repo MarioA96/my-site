@@ -1,106 +1,42 @@
 ---
-import { Icon } from "astro-icon/components";
-import { css, cx, cva } from "../../../../styled-system/css";
-
-const WhatIDoStyles = cva({
-
-    base: {
-        width: {
-            xsm: '80%',
-            md: '70%'
-        }, 
-        height: {
-            xsm: 'fit-content',
-            md: 'auto'
-        }, 
-        // backgroundColor: 'red.200',
-        display: 'flex',
-        flexDirection: {
-            xsm: 'column',
-            md: 'row'
-        },
-        "& #whatIDo_container": {
-            width: '100%', 
-            height: '100%', 
-            // backgroundColor: 'red.400', 
-            display: 'flex', 
-            flexDirection: 'column',
-            "& #title_content": {
-                fontFamily: {
-                    xsm: 'ubuntu_regular'
-                }, 
-                fontSize: {
-                    xsm: '3xl',
-                    md: '4xl'
-                }, 
-                color: 'white'
-            }
-        },
-    }
-})
-
-const DetailsStyles = cva({
-
-    base: {
-        width: '100%',
-        height: 'fit-content',
-        backgroundColor: '#121212'
-    }
-
-});
-
-const CardMatrixStyles = cva({
-
-    base: {
-        display: 'flex',
-        width: {
-            xsm: '100%'
-        },
-        height: {
-            xsm: '350px',
-            md: '100%'
-        },
-    }
-
-});
+import SvgIcon from "../../utils/SvgIcon.astro";
 ---
 
-<div id="what-about-box" class={cx( WhatIDoStyles({}) )}>
-
-    <div id="whatIDo_container">
+<div id="what-about-box" class="what-about-box">
+    <div id="whatIDo_container" class="what-i-do-container">
         <div id="whatIDo_title__container" class="flex w-full h-[25%] items-center">
             <h2 id="title_content">
                 ¿Qué es lo que hago?
             </h2>
         </div>
         <div id="whatIDo_content" class="w-full h-fit">
-            <details class={cx( DetailsStyles({}), "tw-details" )} name="exclusive" open>
-                <summary class:list={["tw-summary", "flex",]}>
-                    <Icon name="utils/window" class="tw-summary__icon"/>
-                    <span class:list={["tw-summary"]}>Desarrollo Web</span>
+            <details class="tw-details" name="exclusive" open>
+                <summary class="tw-summary flex">
+                    <SvgIcon name="utils/window" class="tw-summary__icon"/>
+                    <span class="tw-summary">Desarrollo Web</span>
                 </summary>
-                <ul class:list={["tw-ul"]}>
+                <ul class="tw-ul">
                     <li>SPA (Single Page Application)</li>
                     <li>Landing page y sitios para negocios</li>
                     <li>Sitios web de portafolios</li>
                 </ul>
             </details>
-            <details class={cx( DetailsStyles({}), "tw-details" )} name="exclusive">
-                <summary class:list={["tw-summary"]}>
-                    <Icon name="utils/mobile" class="tw-summary__icon"/>
-                    <span class:list={["tw-summary"]}>Desarrollo Móvil</span>
+            <details class="tw-details" name="exclusive">
+                <summary class="tw-summary">
+                    <SvgIcon name="utils/mobile" class="tw-summary__icon"/>
+                    <span class="tw-summary">Desarrollo Móvil</span>
                 </summary>
-                <ul class:list={["tw-ul"]}>
+                <ul class="tw-ul">
                     <li>Desarrollo móvil amigable</li>
                     <li>Aplicaciones React Native</li>
                 </ul>
             </details>
-            <details class={cx( DetailsStyles({}), "tw-details" )} name="exclusive">
-                <summary class:list={["tw-summary"]}>
-                    <Icon name="utils/tent" class="tw-summary__icon"/>
-                    <span class:list={["tw-summary"]}>Desarrollo del UI</span>
+            <details class="tw-details" name="exclusive">
+                <summary class="tw-summary">
+                    <SvgIcon name="utils/tent" class="tw-summary__icon"/>
+                    <span class="tw-summary">Desarrollo del UI</span>
                 </summary>
-                <ul class:list={["tw-ul"]}>
+                <ul class="tw-ul">
                     <li>Desarrollo bajo pre prototipo UI</li>
                     <li>Desarrollo bajo demanda</li>
                 </ul>
@@ -108,171 +44,277 @@ const CardMatrixStyles = cva({
         </div>
     </div>
 
-    <div class={ cx(CardMatrixStyles({}), "tw-card-matrix") }>
-        <!-- decorative flicker effect: hide the random characters from AT -->
-        <div id="recuadro" aria-hidden="true"></div>
+    <div class="tw-card-matrix">
+        <!-- decorative flicker effect on <canvas>: 0 DOM mutations/s, hidden from AT -->
+        <canvas id="recuadro" aria-hidden="true"></canvas>
     </div>
-
 </div>
 
 <style>
+    .what-about-box {
+        width: 80%;
+        height: fit-content;
+        display: flex;
+        flex-direction: column;
+        margin-top: -1.25rem;
+    }
 
-    @reference "../../../styles/global.css";
+    @media (min-width: 768px) {
+        .what-about-box {
+            width: 70%;
+            height: auto;
+            flex-direction: row;
+            margin-top: 0;
+        }
+    }
 
-    #what-about-box {
-        @apply -mt-5 md:mt-0
+    .what-i-do-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #title_content {
+        font-family: var(--font-ubuntu-regular), sans-serif;
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+        color: var(--color-text-strong);
+    }
+
+    @media (min-width: 768px) {
+        #title_content {
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+        }
     }
 
     details {
         overflow: hidden;
     }
+
     .tw-details {
-        @apply mt-4 p-2 border-[1px] border-[rgba(169, 169, 169, 0.2)] rounded-xl
+        width: 100%;
+        height: fit-content;
+        background-color: var(--color-bg-surface);
+        margin-top: 1rem;
+        padding: 0.5rem;
+        border: 1px solid var(--color-border-subtle);
+        border-radius: 0.75rem;
     }
 
     .tw-summary {
-        @apply flex text-[18px] text-[#b6b6b6] p-2;
+        display: flex;
+        font-size: 18px;
+        padding: 0.5rem;
+        color: var(--color-text-secondary);
         align-items: center;
-
-        & .tw-summary__icon {
-            @apply mr-1 w-7 h-7
-        }
     }
+
+    .tw-summary :global(.tw-summary__icon) {
+        margin-right: 0.25rem;
+        width: 1.75rem;
+        height: 1.75rem;
+    }
+
     summary::after {
         content: '';
-        background: url('../../../icons/utils/chevron-arrow-down-white.svg');
+        /* --chevron-img swaps to a dark SVG in the light theme (a white
+           chevron would vanish on the light accordion) */
+        background: var(--chevron-img);
         width: 20px;
         height: 20px;
-        fill: white;
-        color: white;
         background-size: cover;
         margin-left: auto;
         transition: 0.5s;
         margin-top: 5px;
     }
+
     details[open] > summary::after {
         transform: rotate(180deg);
     }
 
     .tw-ul {
-        @apply list-disc text-[#9c9c9c] ml-4 text-sm marker:text-[10px] leading-6;
+        list-style-type: disc;
+        margin-left: 1rem;
+        font-size: 0.875rem;
+        line-height: 1.5rem;
+        color: var(--color-text-subtle);
     }
-    details[open] summary~* {
+
+    .tw-ul li::marker {
+        font-size: 10px;
+    }
+
+    details[open] summary ~ * {
         animation: open .9s linear forwards;
     }
+
     @keyframes open {
         0% { opacity: 0; }
         100% { opacity: 1; }
     }
-    details.closing summary~* {
+
+    details.closing summary ~ * {
         animation: close .5s linear forwards;
     }
+
     @keyframes close {
         0% { opacity: 1; }
         100% { opacity: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        details[open] summary~*,
-        details.closing summary~* {
+        details[open] summary ~ *,
+        details.closing summary ~ * {
             animation: none;
         }
     }
 
-
-
     .tw-card-matrix {
-        @apply mt-8 md:mt-0;
+        display: flex;
+        width: 100%;
+        height: 350px;
+        margin-top: 2rem;
+    }
 
-        & #recuadro {
-            width: 100%;
+    @media (min-width: 768px) {
+        .tw-card-matrix {
             height: 100%;
-            background-color: #161515;
-            display: grid;
-            grid-template-columns: repeat(16, 1fr);
-            grid-template-rows: repeat(16, 1fr);
-            gap: 0px;
-            padding: 5px;
-            overflow: hidden;
+            margin-top: 0;
         }
     }
-    .caracter {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: 16px;
-        line-height: 1;
-        transition: color 0.2s ease;
-    }
 
+    .tw-card-matrix #recuadro {
+        width: 100%;
+        height: 100%;
+        display: block;
+        background-color: var(--color-bg-matrix);
+    }
 </style>
 
 <script>
-
-    //Details tags animations — ALL accordions, not just the first one
-    const detailsList = document.querySelectorAll("details");
+    const detailsList = document.querySelectorAll("#what-about details");
 
     detailsList.forEach((details) => {
         details.addEventListener("click", (e) => {
-            if (details.hasAttribute("open")) { // since it's not closed yet, it's open!
-                e.preventDefault(); // stop the default behavior, meaning - the hiding
-                details.classList.add("closing"); // add a class which applies the animation in CSS
+            if (details.hasAttribute("open")) {
+                e.preventDefault();
+                details.classList.add("closing");
             }
         });
 
-        // when the "close" animation is over
         details.addEventListener("animationend", (e) => {
             if (e.animationName === "close") {
-                details.removeAttribute("open"); // close the element
-                details.classList.remove("closing"); // remove the animation
+                details.removeAttribute("open");
+                details.classList.remove("closing");
             }
         });
     });
 
-</script>
+    // Matrix 16x16 rendered on <canvas>: zero DOM mutations, pauses off-screen
+    const canvas = document.getElementById('recuadro') as HTMLCanvasElement | null;
+    const ctx = canvas?.getContext('2d');
 
-<script>
-    
-    //MAtrix effect over a frame-window
-    const recuadro = document.getElementById('recuadro');
-    
-    const colores = ['#a476ff', '#533d7f', '#2a213c'];
-    const caracteres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*()_+';
+    if (canvas && ctx) {
+        const COLS = 16;
+        const ROWS = 16;
+        const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*()_+';
+        const TOTAL = COLS * ROWS;
 
-    // Crear 100 elementos de caracteres
-    const elementosCaracter: HTMLDivElement[] = Array.from({length: 256}, () => {
-        const div = document.createElement('div');
-        div.classList.add('caracter');
-        
-        // Establecer valor y color inicial
-        div.textContent = caracteres[Math.floor(Math.random() * caracteres.length)];
-        div.style.color = colores[Math.floor(Math.random() * colores.length)];
-        
-        // Función para cambiar de forma independiente
-        (div as HTMLDivElement & { cambiarCaracter: () => void }).cambiarCaracter = () => {
-            // Probabilidad de cambio (ajustable)
-            if (Math.random() < 0.3) {
-                div.textContent = caracteres[Math.floor(Math.random() * caracteres.length)];
-                div.style.color = colores[Math.floor(Math.random() * colores.length)];
+        const gridChars = new Array<string>(TOTAL);
+        const gridColorIdx = new Uint8Array(TOTAL);
+        for (let i = 0; i < TOTAL; i++) {
+            gridChars[i] = CHARS[Math.floor(Math.random() * CHARS.length)];
+            gridColorIdx[i] = Math.floor(Math.random() * 3);
+        }
+
+        let palette: [string, string, string] = ['#a476ff', '#533d7f', '#2a213c'];
+        const readPalette = () => {
+            const styles = getComputedStyle(document.documentElement);
+            palette = [
+                styles.getPropertyValue('--matrix-char-1').trim() || '#a476ff',
+                styles.getPropertyValue('--matrix-char-2').trim() || '#533d7f',
+                styles.getPropertyValue('--matrix-char-3').trim() || '#2a213c',
+            ];
+        };
+
+        let cssWidth = 0;
+        let cssHeight = 0;
+        const resize = () => {
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            cssWidth = rect.width;
+            cssHeight = rect.height;
+            canvas.width = Math.round(cssWidth * dpr);
+            canvas.height = Math.round(cssHeight * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            draw();
+        };
+
+        const draw = () => {
+            if (cssWidth === 0 || cssHeight === 0) return;
+            ctx.clearRect(0, 0, cssWidth, cssHeight);
+            const pad = 5;
+            const cellW = (cssWidth - pad * 2) / COLS;
+            const cellH = (cssHeight - pad * 2) / ROWS;
+            ctx.font = '16px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            for (let r = 0; r < ROWS; r++) {
+                const y = pad + (r + 0.5) * cellH;
+                for (let c = 0; c < COLS; c++) {
+                    const idx = r * COLS + c;
+                    ctx.fillStyle = palette[gridColorIdx[idx]];
+                    ctx.fillText(gridChars[idx], pad + (c + 0.5) * cellW, y);
+                }
             }
         };
-        
-        recuadro?.appendChild(div);
 
-        return div;
-    });
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let isVisible = true;
+        let timerId: number | null = null;
 
-    // Intervalo único para los 256 caracteres (antes: 256 setInterval nunca
-    // limpiados → fuga de CPU/batería). Respeta prefers-reduced-motion.
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const tick = () => {
+            for (let i = 0; i < TOTAL; i++) {
+                if (Math.random() < 0.3) {
+                    gridChars[i] = CHARS[Math.floor(Math.random() * CHARS.length)];
+                    gridColorIdx[i] = Math.floor(Math.random() * 3);
+                }
+            }
+            draw();
+        };
 
-    function iniciarCambiosAleatorios() {
-        setInterval(() => {
-            if (reducedMotion.matches) return;
-            elementosCaracter.forEach(elemento => elemento.cambiarCaracter());
-        }, 250);
+        const syncLoop = () => {
+            const shouldRun = isVisible && !document.hidden && !reducedMotion.matches;
+            if (shouldRun && timerId === null) {
+                timerId = window.setInterval(tick, 250);
+            } else if (!shouldRun && timerId !== null) {
+                clearInterval(timerId);
+                timerId = null;
+            }
+        };
+
+        readPalette();
+        resize();
+
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(resize).observe(canvas);
+        }
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver((entries) => {
+                isVisible = entries[0]?.isIntersecting ?? true;
+                syncLoop();
+            }).observe(canvas);
+        }
+        document.addEventListener('visibilitychange', syncLoop);
+        reducedMotion.addEventListener('change', syncLoop);
+        document.documentElement.addEventListener('themechange', () => {
+            readPalette();
+            draw();
+        });
+        syncLoop();
     }
-
-    iniciarCambiosAleatorios();
-
 </script>
