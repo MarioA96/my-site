@@ -1,74 +1,51 @@
 ---
 import HeroNavbar from './landing-page/hero/HeroNavbar.astro';
 import Header from './landing-page/hero/Header.astro';
-
 import TrailContent from './landing-page/hero/TrailContent.astro';
-
 import WhatAboutSection from './landing-page/what-about/WhatAboutSection.astro';
-
 import MyProjectsSection from './landing-page/my-projects/MyProjectsSection.astro';
-
 import ContactSection from './landing-page/contact/ContactSection.astro';
-
 import AdditionalInfo from './landing-page/additional-info/AdditionalInfo.astro';
-
-import { css, cva, cx } from '../../styled-system/css';
-
-const ContainerNavbarStyles = cva({
-	base: {
-		display: 'flex',
-		position: {
-			xsm: 'fixed',
-			md: 'sticky'
-		},
-		bottom: {
-			xsm: '0',
-			md: 'inherit'
-		},
-		top: {
-			xsm: 'inherit',
-			md: '0'
-		},
-	},
-})
+import SvgSprite from './utils/SvgSprite.astro';
 ---
 
 <div id="container">
+	<SvgSprite />
 	<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
-	<main id="main-content" class="bg-[#161515] flex flex-col h-fit w-full">
+	<main id="main-content" class="bg-[var(--color-bg-page)] flex flex-col h-fit w-full">
 
-		<div id="container-navbar" class:list={["h-fit w-full", ContainerNavbarStyles({})]}>
+		<div id="container-navbar" class="container-navbar h-fit w-full">
 			<HeroNavbar />
 		</div>
 
-		<section id="hero" class="flex w-full h-fit bg-[#161515] order-1">
+		<section id="hero" class="flex w-full h-fit bg-[var(--color-bg-page)] order-1">
 			<Header/>
 		</section>
 
-		<section id="my-stack-trail" class="flex mt-2 md:mt-8 w-full h-fit justify-center bg-[#161515] order-2">
+		<section id="my-stack-trail" class="flex mt-2 md:mt-8 w-full h-fit justify-center bg-[var(--color-bg-page)] order-2">
 			<TrailContent />
 		</section>
 
-		<section id="what-about" class="flex w-full h-fit bg-[#161515] justify-center order-3">
+		<section id="what-about" class="flex w-full h-fit bg-[var(--color-bg-page)] justify-center order-3">
 			<WhatAboutSection />
 		</section>
 
-		<section id="my-projects" class="flex w-full h-fit bg-[#161515] justify-center order-4">
+		<section id="my-projects" class="flex w-full h-fit bg-[var(--color-bg-page)] justify-center order-4">
 			<MyProjectsSection />
 		</section>
 
-		<section id="my-contact" class="flex w-full h-fit bg-[#161515] justify-center order-5">
+		<section id="my-contact" class="flex w-full h-fit bg-[var(--color-bg-page)] justify-center order-5">
 			<ContactSection />
 		</section>
 
-		<section id="additional-info" class="flex w-full h-fit bg-[#161515] order-6">
+		<section id="additional-info" class="flex w-full h-fit bg-[var(--color-bg-page)] order-6">
 			<AdditionalInfo />
 		</section>
 
 		<footer id="footer" class="flex w-full h-fit order-7 justify-center">
-			<div class="footer_content__box" class:list={["flex align-middle", css({ height: 'fit-content', width: { xsm: '70%', md: 'fit-content' } })]}>
-				<div class={cx( css({ width: '100%', height: 'fit-content', color: '#888888', fontFamily: 'ubuntu_light', fontSize: '15px' }) )}>
-					Based on <span class="inline-block text-[#c084fc] w-fit h-fit cursor-pointer"><a href="https://oscarhernandez.vercel.app/" target="_blank" rel="noopener">Oscar Hernandez design</a></span> copyright © 2025 replicated and modified from the scratch by Mario A. Q. S. All rights reserved.
+			<div class="footer_content__box">
+				<div class="footer_content__text">
+					Based on <span class="inline-block text-[var(--color-accent-link)] w-fit h-fit cursor-pointer"><a href="https://oscarhernandez.vercel.app/" target="_blank" rel="noopener">Oscar Hernandez design</a></span> copyright © 2025 replicated and modified from the scratch by Mario A. Q. S. All rights reserved.
 				</div>
 			</div>
 		</footer>
@@ -77,7 +54,40 @@ const ContainerNavbarStyles = cva({
 </div>
 
 <style>
-	@reference "../styles/global.css";
+	.container-navbar {
+		display: flex;
+		position: fixed;
+		bottom: 0;
+		top: inherit;
+		z-index: 20;
+	}
+	@media (min-width: 768px) {
+		.container-navbar {
+			position: sticky;
+			bottom: inherit;
+			top: 0;
+		}
+	}
+
+	.footer_content__box {
+		display: flex;
+		align-items: center;
+		height: fit-content;
+		width: 70%;
+	}
+	@media (min-width: 768px) {
+		.footer_content__box {
+			width: fit-content;
+		}
+	}
+
+	.footer_content__text {
+		width: 100%;
+		height: fit-content;
+		color: var(--color-text-muted);
+		font-family: var(--font-ubuntu-light), sans-serif;
+		font-size: 15px;
+	}
 
 	.skip-link {
 		position: absolute;
@@ -85,8 +95,8 @@ const ContainerNavbarStyles = cva({
 		top: 0;
 		z-index: 100;
 		padding: 10px 16px;
-		background: #a855f7;
-		color: #101010;
+		background: var(--color-accent-link);
+		color: var(--color-text-on-accent);
 		font-weight: 600;
 		border-radius: 0 0 8px 0;
 	}
@@ -99,7 +109,7 @@ const ContainerNavbarStyles = cva({
 	summary:focus-visible,
 	input:focus-visible,
 	textarea:focus-visible {
-		outline: 2px solid #a476ff;
+		outline: 2px solid var(--color-focus);
 		outline-offset: 2px;
 	}
 
@@ -109,32 +119,33 @@ const ContainerNavbarStyles = cva({
 	}
 
 	section {
-		scroll-margin-top: 80px; /* Ajusta según la altura de tu navbar */
+		scroll-margin-top: 80px;
 	}
 
 	#hero {
-		@apply mb-5;
+		margin-bottom: 1.25rem;
 		justify-content: center;
 	}
 
 	#what-about {
-		@apply mt-20
+		margin-top: 5rem;
 	}
 
 	#my-projects {
-		@apply mt-14;
+		margin-top: 3.5rem;
 	}
 
 	#my-contact {
-		@apply mt-40;
+		margin-top: 10rem;
 	}
 
 	#additional-info {
 		justify-content: center;
-		@apply mt-10;
+		margin-top: 2.5rem;
 	}
 
 	#footer {
-		@apply mt-15 mb-30;
+		margin-top: 3.75rem;
+		margin-bottom: 7.5rem;
 	}
 </style>
