@@ -24,12 +24,31 @@ const personSchema = {
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/my-site/favicon.svg" />
+		<link rel="preload" as="font" type="font/woff2" href="/my-site/assets/fonts/Ubuntu/Ubuntu-Regular.woff2" crossorigin />
 		<meta name="generator" content={Astro.generator} />
+
+		<!-- Anti-FOUC bootstrap: synchronous inline script, applied before the
+		     first paint. NEVER turn this into a module or async script — the
+		     whole point is to beat the render. Ids are sanitized here; unknown
+		     ids are reconciled to dark by theme.ts after hydration. -->
+		<script is:inline>
+			(function () {
+				var id;
+				try {
+					id = window.localStorage.getItem('theme');
+				} catch (error) {
+					return; /* storage blocked → keep the default dark theme */
+				}
+				if (typeof id === 'string' && /^[a-z][a-z0-9-]{0,31}$/.test(id)) {
+					document.documentElement.setAttribute('data-theme', id);
+				}
+			})();
+		</script>
 
 		<title>{pageTitle}</title>
 		<meta name="description" content={pageDescription} />
@@ -49,6 +68,44 @@ const personSchema = {
 	</head>
 	<body>
 		<slot />
+
+		<!-- Theme switch: native checkbox + visible label, fixed top-right.
+		     On mobile the navbar sits at the bottom, so the corner is free;
+		     on desktop it floats over the navbar's empty right edge. -->
+		<div class="theme-switch">
+			<input type="checkbox" id="theme-toggle" class="theme-switch__input" />
+			<label for="theme-toggle" class="theme-switch__label">Tema</label>
+		</div>
+
+		<script>
+			import { createThemeController } from '@/scripts/theme';
+
+			// Deferred module: the attribute is already correct (inline
+			// bootstrap), this only reconciles + wires the observer.
+			const controller = createThemeController(document.documentElement);
+			controller.sync();
+
+			const toggle = document.getElementById('theme-toggle') as HTMLInputElement | null;
+			if (toggle) {
+				const syncCheckbox = () => {
+					toggle.checked = controller.getColorScheme() === 'light';
+				};
+				syncCheckbox();
+				toggle.addEventListener('change', () => {
+					document.documentElement.classList.add('theme-transitioning');
+					window.setTimeout(() => {
+						document.documentElement.classList.remove('theme-transitioning');
+					}, 300);
+					controller.toggle();
+					syncCheckbox(); // keep the input honest even on a no-op toggle
+				});
+				controller.subscribe(syncCheckbox); // Observer: cross-tab + programmatic changes
+			}
+
+			window.addEventListener('storage', (event) => {
+				controller.handleStorage(event.key, event.newValue);
+			});
+		</script>
 	</body>
 </html>
 
@@ -66,5 +123,40 @@ const personSchema = {
 		margin: 0;
 		width: 100%;
 		height: 100%;
+	}
+
+	/* --- Theme switch (fixed, top-right) --- */
+	.theme-switch {
+		position: fixed;
+		top: 8px;
+		right: 12px;
+		z-index: 110; /* above the sticky navbar and the skip-link */
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		padding: 4px 10px;
+		border: 1px solid var(--color-border-strong);
+		border-radius: 999px;
+		background-color: var(--color-bg-surface);
+		box-shadow: 0 2px 10px oklch(0 0 0 / 0.25);
+		font-family: var(--font-ubuntu-medium), sans-serif;
+	}
+	.theme-switch__input {
+		width: 16px;
+		height: 16px;
+		margin: 0;
+		cursor: pointer;
+		accent-color: var(--color-accent-link);
+	}
+	.theme-switch__input:focus-visible {
+		outline: 2px solid var(--color-focus);
+		outline-offset: 2px;
+	}
+	.theme-switch__label {
+		font-size: 13px;
+		line-height: 1;
+		color: var(--color-text-primary);
+		cursor: pointer;
+		user-select: none;
 	}
 </style>
