@@ -1,0 +1,11 @@
+---
+import { getSpriteMarkup } from '@/utils/icons';
+
+const spriteMarkup = getSpriteMarkup();
+---
+
+<svg
+    aria-hidden="true"
+    style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none"
+    set:html={spriteMarkup}
+/>
