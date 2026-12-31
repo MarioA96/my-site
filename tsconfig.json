@@ -2,7 +2,6 @@
   "extends": "astro/tsconfigs/strict",
   "include": [
     "src",
-    "styled-system",
     ".astro/types.d.ts",
     "**/*"
   ],
@@ -15,8 +14,6 @@
       "@/*": [
         "./src/*"
       ]
-    },
-    "jsx": "react-jsx",
-    "jsxImportSource": "react"
+    }
   }
 }
